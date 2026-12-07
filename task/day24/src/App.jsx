@@ -29,11 +29,18 @@ const App = () => {
       setCopy(copys)
 
     }
+    const sort=()=>{
+      const sorted = [...prod].sort((a,b)=>(
+        a.price - b.price
+      ))
+      setCopy(sorted)
+    }
     
   return (
     <>
     <div>
       <input onChange={searching}/>
+      <button onClick={sort}>Sort</button>
     </div>
     
     <div style={{display:'flex',justifyContent:'center',flexWrap:4}}>

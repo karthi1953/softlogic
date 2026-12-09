@@ -4,7 +4,7 @@ const App = () => {
 
   const [prod,setProd] = useState([])
     const [cart,setCart] = useState([])
-
+  const[searchTerm,setSearchTerm]=useState("")
 
     const fetchedDate = async()=>{
       const res = await fetch("https://dummyjson.com/products?items=5")
@@ -18,8 +18,15 @@ const App = () => {
       console.log(el)
         setCart((p)=>[...p,el])
     }
+    const searches = ()=>{
+      setSearchTerm(e.target.value)
+    }
+    
   return (
     <>
+    <div>
+      <input onChange={searches}/>
+    </div>
     
     <div style={{display:'flex',justifyContent:'center',flexWrap:4}}>
       {prod.map((e,i)=>(

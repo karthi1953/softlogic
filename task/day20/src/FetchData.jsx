@@ -4,16 +4,14 @@ import useFetchDatas from "./useFetchDatas";
 const FetchData = () => {
 
     const [showDatas,setShowDatas] = useState([])
+    
 
     const  saveData  = useFetchDatas("https://dummyjson.com/products")
    
     
     
         console.log("data",saveData)
-        useEffect(()=>{
-                    setShowDatas(saveData[0])
 
-        },[saveData])
         console.log("show",showDatas)
         // setShowDatas(saveData.products)
         // console.log(showDatas)
